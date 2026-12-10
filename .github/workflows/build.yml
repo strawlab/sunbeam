@@ -6,6 +6,9 @@ on:
     branches: ["**"]
   pull_request:
     branches: ["**"]
+  # Allows a build of any branch or tag on demand ("Run workflow" on the
+  # Actions page), e.g. to get fresh installers after the artifacts expired.
+  workflow_dispatch:
 
 jobs:
   changelog:
@@ -103,4 +106,4 @@ jobs:
             src-tauri/target/release/bundle/rpm/*.rpm
             src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
